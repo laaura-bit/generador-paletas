@@ -274,7 +274,12 @@
 
   document.getElementById('genBtn').addEventListener('click', generar);
   document.addEventListener('keydown', e => {
-    if (e.code === 'Space') { e.preventDefault(); generar(); }
+    // Si el botón tiene el foco, el navegador ya dispara su clic con Espacio:
+    // ignoramos el atajo aquí para no generar dos paletas a la vez.
+    if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) {
+      e.preventDefault();
+      generar();
+    }
   });
 
   // Primera paleta al cargar
